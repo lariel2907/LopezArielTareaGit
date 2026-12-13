@@ -43,7 +43,7 @@ public class Tarea
                     //MarcarComoHecha();
                     break;
                 case "4":
-                    //EliminarTarea();
+                    EliminarTarea();
                     break;
                 case "5":
                     salir = true;
@@ -83,5 +83,6 @@ public class Tarea
 
         Console.WriteLine("Tarea agregada con éxito.");
     }
-    
+   
 }
+
