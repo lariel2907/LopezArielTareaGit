@@ -43,7 +43,7 @@ public class Tarea
                     MarcarComoHecha();
                     break;
                 case "4":
-                    //EliminarTarea();
+                    EliminarTarea();
                     break;
                 case "5":
                     salir = true;
@@ -83,6 +83,8 @@ public class Tarea
 
         Console.WriteLine("Tarea agregada con éxito.");
     }
+
+
     static void ListarTareas()
     {
         if (tareas.Count == 0)
@@ -122,4 +124,29 @@ public class Tarea
 
         Console.WriteLine("Tarea marcada como hecha.");
     }
+    static void EliminarTarea()
+    {
+        if (tareas.Count == 0)
+        {
+            Console.WriteLine("No hay tareas para eliminar.");
+            return;
+        }
+
+        ListarTareas();
+        Console.Write("Número de la tarea a eliminar: ");
+
+        if (!int.TryParse(Console.ReadLine(), out int indice) || indice < 1 || indice > tareas.Count)
+        {
+            Console.WriteLine("Número de tarea no válido.");
+            return;
+        }
+
+        var tareasOrdenadas = tareas.OrderBy(t => t.Prioridad).ToList();
+        Tarea tareaAEliminar = tareasOrdenadas[indice - 1];
+        tareas.Remove(tareaAEliminar);
+
+        Console.WriteLine("Tarea eliminada correctamente.");
+    }
+
 }
+
