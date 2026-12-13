@@ -11,9 +11,9 @@ public class Tarea
 
  public class Program
 {
-    Tarea t = new Tarea();
+    
     static List<Tarea> tareas = new List<Tarea>();
-    tareas.Add(t);
+    
 
     static void Main()
     {
@@ -37,13 +37,13 @@ public class Tarea
                     AgregarTarea();
                     break;
                 case "2":
-                    ListarTareas();
+                    //ListarTareas();
                     break;
                 case "3":
-                    MarcarComoHecha();
+                    //MarcarComoHecha();
                     break;
                 case "4":
-                    EliminarTarea();
+                    //EliminarTarea();
                     break;
                 case "5":
                     salir = true;
