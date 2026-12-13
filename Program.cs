@@ -2,16 +2,18 @@
 using System.Collections.Generic;
 using System.Linq;
 
-class Tarea
+public class Tarea
 {
     public string Nombre { get; set; } = string.Empty;
     public int Prioridad { get; set; } // 1 = Alta, 2 = Media, 3 = Baja
     public bool EstaHecha { get; set; }
 }
 
-class Program
+ public class Program
 {
+    Tarea t = new Tarea();
     static List<Tarea> tareas = new List<Tarea>();
+    tareas.Add(t);
 
     static void Main()
     {
@@ -53,4 +55,33 @@ class Program
             }
         }
     }
+
+    public static void AgregarTarea()
+    {
+        Console.Write("Nombre de la tarea: ");
+        string nombre = (Console.ReadLine() ?? string.Empty).Trim();
+
+        if (string.IsNullOrWhiteSpace(nombre))
+        {
+            Console.WriteLine("El nombre de la tarea no puede estar vacío.");
+            return;
+        }
+
+        Console.Write("Prioridad (1 = Alta, 2 = Media, 3 = Baja): ");
+        if (!int.TryParse(Console.ReadLine(), out int prioridad) || prioridad < 1 || prioridad > 3)
+        {
+            Console.WriteLine("Prioridad no válida. Ingrese un valor del 1 al 3.");
+            return;
+        }
+
+        tareas.Add(new Tarea
+        {
+            Nombre = nombre,
+            Prioridad = prioridad,
+            EstaHecha = false
+        });
+
+        Console.WriteLine("Tarea agregada con éxito.");
+    }
+    
 }
